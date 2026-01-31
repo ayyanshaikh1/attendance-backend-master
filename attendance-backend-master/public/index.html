@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard - MongoDB</title>
+    <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Attendance Dashboard</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Records</h3>
+                <div class="number" id="total-count">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Provisional</h3>
+                <div class="number" id="provisional-count">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Confirmed</h3>
+                <div class="number" id="confirmed-count">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Students</h3>
+                <div class="number" id="student-count">-</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="status-filter">
+                <option value="">All Status</option>
+                <option value="provisional">Provisional</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="left_early">Left Early</option>
+            </select>
+            <input type="text" id="student-filter" placeholder="Filter by Student ID">
+            <input type="text" id="class-filter" placeholder="Filter by Class ID">
+            <button class="refresh-btn" onclick="fetchAttendance()">🔄 Refresh</button>
+        </div>
+
+        <table id="attendance-table">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Class ID</th>
+                    <th>Status</th>
+                    <th>Check-In</th>
+                    <th>Confirmed</th>
+                    <th>RSSI</th>
+                    <th>Distance</th>
+                    <th>Device</th>
+                </tr>
+            </thead>
+            <tbody id="attendance-body">
+                <tr>
+                    <td colspan="8" class="loading">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="last-updated">
+            Last updated: <span id="last-updated">-</span>
+        </div>
+    </div>
+    <script src="/public/dashboard.js" defer></script>
+</body>
+</html>
